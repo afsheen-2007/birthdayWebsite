@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="pink">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e8628a" />
+  <title>A Birthday Surprise — Made With Love</title>
+  <meta name="description" content="A luxurious, personalized birthday surprise website — memories, letters, music and celebration crafted as a premium digital gift." />
+  <meta name="author" content="Birthday Surprise Studio" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="A Birthday Surprise — Made With Love" />
+  <meta property="og:description" content="A luxurious, personalized birthday surprise website crafted as a premium digital gift." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fonts: distinctive luxury pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="images/favicon.png">
+</head>
+<body>
+  <!-- ============ INTRO / WELCOME GATE ============ -->
+  <div id="intro" class="intro">
+    <canvas id="intro-canvas" class="intro__canvas" aria-hidden="true"></canvas>
+    <div class="intro__card">
+      <span class="intro__spark">✦</span>
+      <p class="intro__eyebrow">A little surprise awaits</p>
+      <h1 class="intro__title">Something magical<br/>was made just for you</h1>
+      <p class="intro__quote">“The world became brighter the day you were born.”</p>
+      <button id="beginBtn" class="btn btn--primary intro__btn">Let's Begin ❤</button>
+      <p class="intro__hint">Tap to open your birthday surprise</p>
+    </div>
+  </div>
+  <!-- ============ LOADING SCREEN ============ -->
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader__gift">
+      <div class="loader__ring"></div>
+      <div class="loader__spark">✦</div>
+    </div>
+    <p class="loader__text">Preparing your surprise<span class="loader__dots"></span></p>
+  </div>
+
+  <!-- ============ FLOATING DECORATIONS ============ -->
+  <div class="decor" aria-hidden="true">
+    <span class="balloon balloon--1"></span>
+    <span class="balloon balloon--2"></span>
+    <span class="balloon balloon--3"></span>
+    <span class="orb orb--1"></span>
+    <span class="orb orb--2"></span>
+    <span class="orb orb--3"></span>
+  </div>
+  <canvas id="sparkle-canvas" class="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav__brand">✦ Celebrate</a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#gallery">Gallery</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#reasons">Reasons</a>
+      <a href="#letter">Letter</a>
+      <a href="#celebration">Celebrate</a>
+    </nav>
+    <button class="btn btn--ghost nav__settings" id="openSettings" aria-label="Open customization panel">⚙ Customize</button>
+  </header>
+
+  <main>
+    <!-- ============ 1. HERO ============ -->
+    <section class="hero" id="hero" data-section="hero">
+      <canvas id="hero-hearts" class="hero-hearts" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <p class="hero__eyebrow reveal" data-key="heroEyebrow">A little surprise, just for you</p>
+        <h1 class="hero__title reveal">
+          <span class="hero__greeting" data-key="heroTitle">Happy Birthday</span>
+          <span class="hero__name" data-key="recipientName">Amara</span>
+        </h1>
+        <div class="hero__portrait reveal">
+          <div class="hero__portrait-frame">
+            <img id="heroPortrait" src="images/portrait.jpg" alt="Portrait of the birthday girl" />
+          </div>
+          <p class="hero__portrait-quote">“The world became brighter the day you were born.”</p>
+        </div>
+        <p class="hero__subtitle reveal" data-key="subtitle">
+          Today the world is a little brighter — because it's the day you came into it.
+        </p>
+        <div class="hero__cta reveal">
+          <a href="#hearttree" class="btn btn--primary">Begin the Journey</a>
+          <a href="#celebration" class="btn btn--ghost">Make a Wish</a>
+        </div>
+        <div class="hero__countdown reveal" id="countdown" aria-live="polite"></div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- ============ HEART TREE ============ -->
+    <section class="section tree-section" id="hearttree" data-section="hearttree">
+      <div class="section__head reveal">
+        <p class="section__kicker">The Magic</p>
+        <h2 class="section__title">The Tree of Love</h2>
+        <p class="section__lead">Plant a single heart and watch a whole world of love bloom.</p>
+      </div>
+
+      <div class="tree-stage" id="treeStage">
+        <div class="tree-glow-text" id="treeGlowText">🌍 The world got luckiest since...</div>
+        <div class="tree-timer" id="treeTimer" aria-live="polite"></div>
+
+        <canvas id="tree-canvas" class="tree-canvas" aria-hidden="true"></canvas>
+        <div class="tree-ground" id="treeGround">
+          <div class="tree-hole" id="treeHole" aria-hidden="true"></div>
+        </div>
+
+        <div class="drag-heart" id="dragHeart" role="button" tabindex="0" aria-label="Drag this heart to the ground to begin">❤</div>
+        <p class="drag-instruction" id="dragInstruction">Drag this heart to begin the surprise ❤️</p>
+      </div>
+
+      <div class="tree-cta reveal">
+        <button class="btn btn--primary btn--lg surprise-btn" id="openLetterBtn">💌 Open Your Surprise</button>
+      </div>
+    </section>
+
+    <!-- ============ 2. MEMORY GALLERY ============ -->
+    <section class="section scrapbook" id="gallery" data-section="gallery">
+      <div class="section__head reveal">
+        <p class="section__kicker">Moments</p>
+        <h2 class="section__title">Our Beautiful Memories ❤️</h2>
+        <p class="section__lead">Every picture holds a story, every story holds a smile.</p>
+      </div>
+      <div class="fairy-string" aria-hidden="true"></div>
+      <div class="gallery" id="galleryGrid"><!-- injected by JS --></div>
+    </section>
+
+    <!-- ============ 3. TIMELINE ============ -->
+    <section class="section section--tint" id="timeline" data-section="timeline">
+      <div class="section__head reveal">
+        <p class="section__kicker">Our Story</p>
+        <h2 class="section__title">A Timeline of Us</h2>
+        <p class="section__lead">The little milestones that made everything unforgettable.</p>
+      </div>
+      <div class="timeline" id="timelineList"><!-- injected by JS --></div>
+    </section>
+
+    <!-- ============ 4. REASONS ============ -->
+    <section class="section" id="reasons" data-section="reasons">
+      <div class="section__head reveal">
+        <p class="section__kicker">Because</p>
+        <h2 class="section__title">Reasons You're Special</h2>
+        <p class="section__lead">A few of the countless reasons the world is better with you in it.</p>
+      </div>
+      <div class="reasons" id="reasonsGrid"><!-- injected by JS --></div>
+    </section>
+
+    <!-- ============ 5. MEMORY WALL ============ -->
+    <section class="section section--tint" id="wall" data-section="wall">
+      <div class="section__head reveal">
+        <p class="section__kicker">Keepsakes</p>
+        <h2 class="section__title">The Memory Wall</h2>
+        <p class="section__lead">Little notes pinned with love.</p>
+      </div>
+      <div class="wall" id="wallGrid"><!-- injected by JS --></div>
+    </section>
+
+    <!-- ============ 6. BIRTHDAY LETTER ============ -->
+    <section class="section" id="letter" data-section="letter">
+      <div class="section__head reveal">
+        <p class="section__kicker">From the heart</p>
+        <h2 class="section__title">A Letter For You</h2>
+      </div>
+      <article class="letter reveal">
+        <div class="letter__paper">
+          <p class="letter__salutation" data-key="letterGreeting">My dearest Amara,</p>
+          <p class="letter__body" data-key="letterBody"></p>
+          <p class="letter__sign">With all my love,</p>
+          <p class="letter__signature" data-key="senderName">Alex</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ 7. QUOTES ============ -->
+    <section class="section section--tint" id="quotes" data-section="quotes">
+      <div class="section__head reveal">
+        <p class="section__kicker">Words to keep</p>
+        <h2 class="section__title">Favorite Quotes</h2>
+      </div>
+      <div class="quotes" id="quotesGrid"><!-- injected by JS --></div>
+    </section>
+
+    <!-- ============ 9. CELEBRATION ============ -->
+    <section class="section celebrate" id="celebration" data-section="celebration">
+      <div class="celebrate__inner reveal">
+        <p class="section__kicker">The moment</p>
+        <h2 class="section__title">Ready to Celebrate?</h2>
+        <p class="section__lead">Tap below and let the magic begin.</p>
+        <button class="btn btn--primary btn--lg" id="wishBtn">🎉 Make a Wish</button>
+        <p class="celebrate__msg" id="wishMsg" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 10. FOOTER ============ -->
+  <footer class="footer" data-section="footer">
+    <p class="footer__line">Crafted with <span class="footer__heart">♥</span> for <span data-key="recipientName">Amara</span></p>
+    <p class="footer__by">A premium birthday surprise by <span data-key="senderName">Alex</span></p>
+    <p class="footer__small">Made as a personalized digital gift.</p>
+  </footer>
+
+  <!-- ============ 8. MUSIC PLAYER ============ -->
+  <div class="player" id="player">
+    <button class="player__toggle" id="playToggle" aria-label="Play music">▶</button>
+    <div class="player__meta">
+      <span class="player__title" id="trackTitle">Birthday Melody</span>
+      <input type="range" class="player__progress" id="progress" min="0" max="100" value="0" aria-label="Song progress" />
+    </div>
+    <div class="player__vol">
+      <span aria-hidden="true">🔊</span>
+      <input type="range" class="player__volume" id="volume" min="0" max="100" value="70" aria-label="Volume" />
+    </div>
+    <audio id="audio" loop preload="none"></audio>
+  </div>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Close">✕</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous">‹</button>
+    <img class="lightbox__img" id="lightboxImg" alt="Memory preview" />
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next">›</button>
+  </div>
+
+  <!-- ============ SURPRISE LETTER MODAL ============ -->
+  <div class="letter-modal" id="letterModal" aria-hidden="true">
+    <button class="letter-modal__close" id="letterClose" aria-label="Close letter">✕</button>
+    <div class="letter-modal__envelope" id="letterEnvelope">
+      <div class="letter-modal__flap"></div>
+      <article class="letter-modal__paper">
+        <p class="letter__salutation" data-key="letterGreeting">My dearest Amara,</p>
+        <p class="letter__body" data-key="letterBody"></p>
+        <p class="letter__sign">With all my love,</p>
+        <p class="letter__signature" data-key="senderName">Alex</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="panel-overlay" id="panelOverlay"></div>
+  <aside class="panel" id="settingsPanel" aria-label="Customization panel">
+    <div class="panel__head">
+      <h3>Customize Your Gift</h3>
+      <button class="panel__close" id="closeSettings" aria-label="Close panel">✕</button>
+    </div>
+    <div class="panel__body">
+
+      <div class="panel__group">
+        <h4>Themes</h4>
+        <div class="theme-swatches" id="themeSwatches"></div>
+      </div>
+
+      <div class="panel__group">
+        <h4>Details</h4>
+        <label>Recipient Name<input type="text" data-set="recipientName" /></label>
+        <label>Sender Name<input type="text" data-set="senderName" /></label>
+        <label>Birthday Date<input type="date" data-set="birthdayDate" /></label>
+        <label>Hero Eyebrow<input type="text" data-set="heroEyebrow" /></label>
+        <label>Hero Title<input type="text" data-set="heroTitle" /></label>
+        <label>Subtitle<textarea data-set="subtitle" rows="2"></textarea></label>
+      </div>
+
+      <div class="panel__group">
+        <h4>Birthday Letter</h4>
+        <label>Greeting<input type="text" data-set="letterGreeting" /></label>
+        <label>Letter Text<textarea data-set="letterBody" rows="6"></textarea></label>
+      </div>
+
+      <div class="panel__group">
+        <h4>Appearance</h4>
+        <label>Accent Color<input type="color" data-set="accent" /></label>
+        <label>Font Style
+          <select data-set="fontStyle">
+            <option value="classic">Classic Serif</option>
+            <option value="modern">Modern Sans</option>
+            <option value="script">Romantic Script</option>
+          </select>
+        </label>
+        <label>Animation Speed: <span id="speedLabel"></span>
+          <input type="range" data-set="animSpeed" min="0.5" max="2" step="0.1" />
+        </label>
+      </div>
+
+      <div class="panel__group">
+        <h4>Music</h4>
+        <label>Track Title<input type="text" data-set="trackTitle" /></label>
+        <label>Upload Audio<input type="file" id="audioUpload" accept="audio/*" /></label>
+      </div>
+
+      <div class="panel__group">
+        <h4>Photos</h4>
+        <label>Add Gallery Photos<input type="file" id="photoUpload" accept="image/*" multiple /></label>
+        <div class="panel__thumbs" id="panelThumbs"></div>
+      </div>
+
+      <div class="panel__group">
+        <h4>Quotes (one per line)</h4>
+        <textarea data-set="quotesText" rows="4"></textarea>
+      </div>
+
+      <div class="panel__group">
+        <h4>Show / Hide Sections</h4>
+        <div class="toggles" id="sectionToggles"></div>
+      </div>
+
+      <div class="panel__group panel__actions">
+        <button class="btn btn--primary" id="saveSettings">Save Changes</button>
+        <button class="btn btn--ghost" id="resetSettings">Reset to Default</button>
+      </div>
+    </div>
+  </aside>
+
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
